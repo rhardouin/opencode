@@ -506,7 +506,7 @@ export namespace SessionPrompt {
             ? (agent.temperature ?? ProviderTransform.temperature(model))
             : undefined,
           topP: agent.topP ?? ProviderTransform.topP(model),
-          topK: ProviderTransform.topK(model),
+          topK: agent.topK ?? ProviderTransform.topK(model),
           options: pipe(
             {},
             mergeDeep(ProviderTransform.options(model, sessionID, provider?.options)),

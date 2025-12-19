@@ -15,6 +15,7 @@ export namespace Agent {
       mode: z.enum(["subagent", "primary", "all"]),
       builtIn: z.boolean(),
       topP: z.number().optional(),
+      topK: z.number().optional(),
       temperature: z.number().optional(),
       color: z.string().optional(),
       permission: z.object({
@@ -191,6 +192,7 @@ export namespace Agent {
         description,
         temperature,
         top_p,
+        top_k,
         mode,
         permission,
         color,
@@ -215,6 +217,7 @@ export namespace Agent {
       if (description) item.description = description
       if (temperature != undefined) item.temperature = temperature
       if (top_p != undefined) item.topP = top_p
+      if (top_k != undefined) item.topK = top_k
       if (mode) item.mode = mode
       if (color) item.color = color
       // just here for consistency & to prevent it from being added as an option
